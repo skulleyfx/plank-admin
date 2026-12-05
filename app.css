@@ -1,0 +1,58 @@
+:root{--bg:#14161a;--fg:#e6e8eb;--mut:#8b929c;--card:#1d2026;--line:#2c313a;--acc:#4da3ff;--ok:#3ecf6e;--bad:#ef5350;--warn:#f0b429}
+@media (prefers-color-scheme: light){:root{--bg:#f4f5f7;--fg:#1c1f24;--mut:#667;--card:#fff;--line:#d8dbe0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:15px;margin:0 0 8px}
+.grow{flex:1}
+main{padding:16px;max-width:1500px;margin:0 auto}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.danger{border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
+.banner{background:rgba(240,180,41,.15);border:1px solid var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card .top{display:flex;gap:10px;align-items:center}
+.thumb{width:64px;height:64px;border-radius:8px;background:var(--line);object-fit:cover;flex:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);margin-right:6px}
+.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}
+.mut{color:var(--mut)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:14px;padding:2px 8px;display:inline-flex;gap:6px;align-items:center}
+.chip.via{opacity:.7;border-style:dashed}.chip.dis{text-decoration:line-through}
+.chip button{border:0;padding:0 2px;background:none;color:var(--bad)}
+.tabs{display:flex;gap:6px;margin:0 0 12px}.tabs button.on{border-color:var(--acc);color:var(--acc)}
+table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:3px 6px;text-align:center}
+th.rot{writing-mode:vertical-rl;transform:rotate(180deg);height:90px;font-weight:500}
+td.l,th.l{text-align:left}
+pre{background:var(--bg);border:1px solid var(--line);padding:6px;border-radius:6px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+.pick{position:relative}.pick .res{position:absolute;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:6px;max-height:220px;overflow:auto;min-width:240px}
+.pick .res div{padding:4px 8px;cursor:pointer}.pick .res div:hover{background:var(--line)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:10}
+#modal[hidden]{display:none}#modal>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;max-width:560px;max-height:80vh;overflow:auto}
+.err{color:var(--bad)}.ok{color:var(--ok)}
+.login{max-width:340px;margin:60px auto;display:grid;gap:10px}
+
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow:auto}
+.panel.all{padding:16px}
+.panel.all h2{font-size:17px;margin-bottom:4px}
+.lead{margin:0 0 12px;color:var(--mut);max-width:70ch}
+.panel.all .chips{align-items:center;gap:8px;margin:0 0 10px}
+.chip.grp{border-color:var(--acc)}
+.chip{padding:4px 6px 4px 12px;border-radius:16px}
+.chip button.x{font-size:16px;line-height:1;padding:0 6px;border-radius:50%}
+.chip button.x:hover{background:var(--line)}
+button.add{border-style:dashed;border-radius:16px;color:var(--acc)}
+.empty{color:var(--mut);font-style:italic}
+.helpers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.details{margin-top:12px;color:var(--mut);font-size:13px}
+.details summary{cursor:pointer;width:max-content}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+ul.plain{padding-left:18px;margin:6px 0}
+.gtick{color:var(--mut);opacity:.6;cursor:help}
+.viaall{font-size:12px;margin-top:6px}
+#modal>div{width:min(560px,92vw)}
+@media (max-width:600px){main{padding:10px}.panel.all{padding:12px}.tabs{flex-wrap:wrap}}
+.offnote{font-size:12px;margin:6px 0}
+.offnote .details{margin-top:0;font-size:12px}
+.offrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
